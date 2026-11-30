@@ -4,7 +4,8 @@ module RageFlip
   # - `\name` commands from SYMBOLS (Greek letters, operators, relations,
   #   arrows, sets and logic). Unknown commands are left as typed.
   # - `^x`, `^{...}`, `_x`, `_{...}` become superscripts/subscripts when every
-  #   character has one; otherwise they're left as typed.
+  #   character has one; otherwise they're left as typed. Unlike TeX, an
+  #   unbraced run of digits is one argument: `2^1000` -> `2¹⁰⁰⁰`.
   # - `\sqrt{x}` -> `√x`, `\sqrt{x+1}` -> `√(x+1)`, `\sqrt[3]{x}` -> `∛x`.
   # - `\frac{a}{b}` -> `a/b` (or a vulgar fraction like ½), with parentheses
   #   around multi-character parts.
@@ -117,7 +118,7 @@ module RageFlip
             i += 1 + name.length
           end
         elsif c == "^" || c == "_"
-          arg = argument_at(chars, i + 1)
+          arg = argument_at(chars, i + 1, digit_run: true)
           if arg
             inner, raw, i = arg
             converted = convert(inner)
@@ -147,8 +148,10 @@ module RageFlip
     private_class_method :letters_at
 
     # The argument starting at `i`: a {braced group}, a \command, or one
-    # non-space character. Returns [inner_chars, braced?, next_index] or nil.
-    def self.argument_at(chars, i)
+    # non-space character; with `digit_run`, a run of digits instead of just
+    # the first (scripts only: `\frac34` stays ¾).
+    # Returns [inner_chars, braced?, next_index] or nil.
+    def self.argument_at(chars, i, digit_run: false)
       return nil if i >= chars.length
       c = chars[i]
       return nil if WHITESPACE.include?(c) || c == "}"
@@ -161,11 +164,20 @@ module RageFlip
         [chars[i, 1 + name.length], false, i + 1 + name.length]
       elsif c == "\\" && ESCAPABLE.include?(chars[i + 1])
         [chars[i, 2], false, i + 2]
+      elsif digit_run && digit?(c)
+        stop = i
+        stop += 1 while stop < chars.length && digit?(chars[stop])
+        [chars[i...stop], false, stop]
       else
         [[c], false, i + 1]
       end
     end
     private_class_method :argument_at
+
+    def self.digit?(c)
+      c.match?(/\A[0-9]\z/)
+    end
+    private_class_method :digit?
 
     def self.matching_brace(chars, open)
       depth = 0
