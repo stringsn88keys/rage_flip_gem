@@ -166,6 +166,13 @@ RSpec.describe RageFlip do
         expect(latex("H_2O and E = mc^2")).to eq("H₂O and E = mc²")
       end
 
+      it "treats an unbraced run of digits as one script" do
+        expect(latex("2^1000")).to eq("2¹⁰⁰⁰")
+        expect(latex("10^23 and a_12")).to eq("10²³ and a₁₂")
+        expect(latex("e^2x")).to eq("e²x")
+        expect(latex("x^ab")).to eq("xᵃb")
+      end
+
       it "leaves scripts as typed when a character has no Unicode script form" do
         expect(latex("e^{i\\pi}")).to eq("e^{iπ}")
         expect(latex("x^{q}")).to eq("x^{q}")
