@@ -7,9 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-- `latex` treats an unbraced run of digits after `^` or `_` as one script, so `2^1000` gives `2¹⁰⁰⁰` and `a_12` gives `a₁₂` (TeX would script only the first digit). Letters still take one character, and `\frac34` is unchanged.
-
 ### Added
 - Interrobang substitution in every text transform (`flip`/`flip_text`, `rage_flip`, `table_flip`, `sarcasm`, `frustrated`, `confusable`, `strikethrough`, `underline`, `doubleunderline`, `italic`, `latex`, `chaos`): each `?!` or `!?` pair becomes ‽ (`?!?!` → `‽‽`, `!!?` → `!‽`). Available as `RageFlip::Interrobang.process`
 - Flips turn `?` into `¿` and ‽ into the inverted interrobang ⸘
@@ -26,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `table_flip` command with classic `(╯°□°)╯︵` and `┻━┻` emoticons
 
 ### Changed
+- `latex` treats an unbraced run of digits after `^` or `_` as one script, so `2^1000` gives `2¹⁰⁰⁰` and `a_12` gives `a₁₂` (TeX would script only the first digit). Letters still take one character, and `\frac34` is unchanged.
 - Text transforms now output ‽ where the input has `?!` or `!?`, and flips output `¿` for `?` (both used to pass through unchanged)
 - `emote plusminus` and `emote minusplus` now return ± and ∓ instead of the compound ➕➖ / ➖➕ (`emote plus-minus` still gives ➕➖)
 
