@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `emote` keyboard shortcuts: `command-W` → `⌘-W`, `cmd-shift-Z` → `⌘-⇧-Z` (any of `cmd`/`command`, `cntl`, `optn`/`option`, `shft`/`shift`, with the key kept as typed)
 - Interrobang substitution in every text transform (`flip`/`flip_text`, `rage_flip`, `table_flip`, `sarcasm`, `frustrated`, `confusable`, `strikethrough`, `underline`, `doubleunderline`, `italic`, `latex`, `chaos`): each `?!` or `!?` pair becomes ‽ (`?!?!` → `‽‽`, `!!?` → `!‽`). Available as `RageFlip::Interrobang.process`
 - Flips turn `?` into `¿` and ‽ into the inverted interrobang ⸘
 - `emote interrobangtext` (‽) and `latex '\interrobang'` (‽); `emote interrobang` still gives the ⁉️ emoji

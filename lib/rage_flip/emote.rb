@@ -2050,13 +2050,34 @@ module RageFlip
       nil
     end
 
+    # Modifier key names that can start a shortcut such as `command-W`.
+    KEYBOARD_MODIFIERS = %w[cmd command cntl optn option shft shift].freeze
+
+    # Turns a shortcut such as `command-W` into `⌘-W`, or `cmd-shift-Z` into
+    # `⌘-⇧-Z`: every part before the last must be a modifier key name; the last
+    # part is a modifier too or a key, kept as typed. Returns nil otherwise.
+    def self.keyboard_shortcut(name)
+      parts = name.split("-", -1)
+      key = parts.pop
+      return nil if parts.empty? || key.nil? || key.empty?
+      return nil unless parts.all? { |part| KEYBOARD_MODIFIERS.include?(part.downcase) }
+
+      symbol = ->(part) { KEYBOARD_MODIFIERS.include?(part.downcase) ? EMOTES[part.downcase] : part }
+      (parts.map(&symbol) + [symbol.(key)]).join("-")
+    end
+
     def self.process(emote_name)
+      original_name = emote_name
       emote_name = emote_name.downcase
 
       # First check if it exists as-is
       if all_emotes.key?(emote_name)
         return all_emotes[emote_name]
       end
+
+      # Keyboard shortcuts such as command-W, keeping the key's case
+      shortcut = keyboard_shortcut(original_name)
+      return shortcut if shortcut
 
       # Try to split as compound emote
       compound_result = split_compound_emote(emote_name)

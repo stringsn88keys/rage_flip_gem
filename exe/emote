@@ -40,7 +40,7 @@ unknown_emotes = []
 
 ARGV.each do |arg|
   emote_name = arg.downcase
-  result = RageFlip::Emote.process(emote_name)
+  result = RageFlip::Emote.process(arg)
   
   if result
     results << result
