@@ -375,6 +375,18 @@ RSpec.describe RageFlip do
         expect(result).to eq("(ಠ_ಠ)")
       end
 
+      it "turns modifier key shortcuts into symbols, keeping the key as typed" do
+        expect(RageFlip::Emote.process("command-W")).to eq("⌘-W")
+        expect(RageFlip::Emote.process("cmd-w")).to eq("⌘-w")
+        expect(RageFlip::Emote.process("CMD-Q")).to eq("⌘-Q")
+        expect(RageFlip::Emote.process("cmd-shift-Z")).to eq("⌘-⇧-Z")
+        expect(RageFlip::Emote.process("option-cntl-shft-F5")).to eq("⌥-⌃-⇧-F5")
+        expect(RageFlip::Emote.process("cmd-shift")).to eq("⌘-⇧")
+        expect(RageFlip::Emote.process("cmd-")).to eq("⌘-")
+        expect(RageFlip::Emote.process("cmd--")).to be_nil
+        expect(RageFlip::Emote.process("cat-W")).to be_nil
+      end
+
       it "returns nil for unknown emote" do
         result = RageFlip::Emote.process("unknown")
         expect(result).to be_nil
